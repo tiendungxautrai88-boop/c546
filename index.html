@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 Linh Thú Hoàng Đạo (1:1 • Loop 3s)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">12</div>
+      <div>
+        <h1>Bộ 12 Linh Thú Hoàng Đạo</h1>
+        <p class="subtitle">Quà tăng cấp • Tỉ lệ 1:1 • Loop mượt 3 giây • Ref: <code>5183.jpg</code></p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="togglePlayBtn" class="btn btn-primary" type="button" title="Phím tắt: Space">
+        <span id="playIcon">❚❚</span>
+        <span id="playLabel">Tạm dừng</span>
+      </button>
+      <button id="syncLoopBtn" class="btn btn-ghost" type="button" title="Đưa toàn bộ animation về t = 0s">
+        ↻ Đồng bộ Loop
+      </button>
+      <button id="toggleBgBtn" class="btn btn-ghost" type="button">
+        Nền: Tối (Tách nền)
+      </button>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Lọc theo nhóm linh thú">
+    <div class="tabs" id="filterTabs">
+      <button class="tab active" type="button" data-group="all">Tất cả (12)</button>
+      <button class="tab" type="button" data-group="hyd">Hyd (01–04)</button>
+      <button class="tab" type="button" data-group="helium">Helium (05–08)</button>
+      <button class="tab" type="button" data-group="neon">Neon (09–12)</button>
+    </div>
+    <div class="loop-status" id="loopStatus">Đang chạy • Chu kỳ 3.0s đồng bộ</div>
+  </nav>
+
+  <main class="container">
+    <section class="grid" id="mascotGrid"></section>
+  </main>
+
+  <!-- Spotlight Modal (1:1 large preview) -->
+  <div id="spotlightModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-stage stage-wrap" id="modalStage">
+        <span class="stage-badge" id="modalBadge">1:1 • 3s Loop</span>
+        <div id="modalSvgWrap" class="modal-svg-wrap"></div>
+        <div class="loop-bar"><div class="loop-bar-fill"></div></div>
+      </div>
+      <div class="modal-info">
+        <div class="modal-header">
+          <div>
+            <span class="group-pill" id="modalGroup">Hyd</span>
+            <h2 id="modalTitle">Linh thú</h2>
+          </div>
+          <button id="closeModalBtn" class="btn btn-ghost btn-icon" type="button" aria-label="Đóng">✕</button>
+        </div>
+        <p id="modalAction" class="action-desc"></p>
+        <div id="modalPrompt" class="prompt-box modal-prompt"></div>
+        <div class="modal-actions">
+          <button id="modalCopyBtn" class="btn btn-primary" type="button">Sao chép Prompt</button>
+          <button id="modalSyncBtn" class="btn btn-ghost" type="button">↻ Đồng bộ lại</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Đã sao chép prompt!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
